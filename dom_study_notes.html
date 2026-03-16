@@ -1,0 +1,1120 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ink: var(--color-text-primary);
+  --ink2: var(--color-text-secondary);
+  --ink3: var(--color-text-tertiary);
+  --bg: var(--color-background-primary);
+  --bg2: var(--color-background-secondary);
+  --bg3: var(--color-background-tertiary);
+  --bdr: var(--color-border-tertiary);
+  --bdr2: var(--color-border-secondary);
+  --accent: #5040CC;
+  --accent-pale: #EEEDFE;
+  --teal: #0F6E56;
+  --teal-pale: #E1F5EE;
+  --amber: #854F0B;
+  --amber-pale: #FAEEDA;
+  --coral: #993C1D;
+  --coral-pale: #FAECE7;
+  --green: #3B6D11;
+  --green-pale: #EAF3DE;
+  --mono: 'JetBrains Mono', monospace;
+  --serif: 'Fraunces', serif;
+}
+
+body{
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink);
+  background: transparent;
+}
+
+/* ── Layout ── */
+.shell{display:flex;min-height:100vh}
+.sidebar{
+  width:220px;
+  flex-shrink:0;
+  border-right:0.5px solid var(--bdr);
+  padding:24px 0;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+  background:var(--bg2);
+}
+.main{flex:1;min-width:0;padding:48px 40px 80px}
+
+/* ── Sidebar nav ── */
+.sidebar-title{
+  font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink3);padding:0 20px 12px;
+}
+.nav-item{
+  display:block;padding:6px 20px;font-size:13px;color:var(--ink2);
+  cursor:pointer;border-left:2px solid transparent;transition:all .15s;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.nav-item:hover{color:var(--ink);background:var(--bg3)}
+.nav-item.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-pale);font-weight:500}
+
+/* ── Progress bar ── */
+.progress-bar{
+  position:fixed;top:0;left:0;height:2px;
+  background:var(--accent);width:0%;transition:width .2s;z-index:100;
+}
+
+/* ── Section ── */
+.section{margin-bottom:64px;scroll-margin-top:24px}
+
+/* ── Typography ── */
+h1{
+  font-family:var(--serif);
+  font-size:32px;font-weight:300;line-height:1.25;
+  color:var(--ink);margin-bottom:8px;
+}
+h1 em{font-style:italic;color:var(--accent)}
+.subtitle{font-size:16px;color:var(--ink2);margin-bottom:40px;line-height:1.6}
+h2{
+  font-family:var(--serif);
+  font-size:22px;font-weight:500;color:var(--ink);
+  margin-bottom:16px;padding-bottom:10px;
+  border-bottom:0.5px solid var(--bdr);
+}
+h3{font-size:15px;font-weight:500;color:var(--ink);margin:24px 0 8px}
+p{margin-bottom:14px;color:var(--ink);line-height:1.75}
+p:last-child{margin-bottom:0}
+strong{font-weight:500}
+em{font-style:italic}
+
+/* ── Callout boxes ── */
+.callout{
+  border-radius:10px;padding:16px 18px;margin:20px 0;
+  border-left:3px solid;
+}
+.callout-analogy{background:var(--amber-pale);border-color:#BA7517}
+.callout-analogy .callout-label{color:var(--amber);font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px}
+.callout-key{background:var(--accent-pale);border-color:var(--accent)}
+.callout-key .callout-label{color:var(--accent);font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px}
+.callout-tip{background:var(--teal-pale);border-color:var(--teal)}
+.callout-tip .callout-label{color:var(--teal);font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px}
+.callout-warn{background:var(--coral-pale);border-color:var(--coral)}
+.callout-warn .callout-label{color:var(--coral);font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px}
+
+/* ── Code blocks ── */
+.code-block{
+  background:var(--bg2);
+  border:0.5px solid var(--bdr2);
+  border-radius:10px;
+  overflow:hidden;
+  margin:20px 0;
+  font-size:13px;
+}
+.code-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;background:var(--bg3);
+  border-bottom:0.5px solid var(--bdr);
+}
+.code-lang{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.copy-btn{
+  font-size:11px;color:var(--ink3);cursor:pointer;
+  background:none;border:0.5px solid var(--bdr2);border-radius:4px;
+  padding:3px 10px;transition:all .15s;font-family:inherit;
+}
+.copy-btn:hover{color:var(--ink);border-color:var(--bdr)}
+.copy-btn.copied{color:var(--teal);border-color:var(--teal)}
+pre{padding:18px 20px;overflow-x:auto;line-height:1.6}
+code{font-family:var(--mono);color:var(--ink)}
+.c-tag{color:#5B8DD9}
+.c-attr{color:#A67358}
+.c-val{color:#4B9966}
+.c-kw{color:#9B59B6}
+.c-fn{color:#2E8B8B}
+.c-str{color:#4B9966}
+.c-num{color:#E08050}
+.c-comment{color:var(--ink3);font-style:italic}
+.c-sel{color:#E08050}
+.c-prop{color:#5B8DD9}
+.c-method{color:#2E8B8B}
+
+/* ── Inline code ── */
+code.ic{
+  font-family:var(--mono);font-size:12.5px;
+  background:var(--bg2);border:0.5px solid var(--bdr2);
+  border-radius:4px;padding:1px 5px;
+  color:var(--accent);
+}
+
+/* ── DOM Tree interactive ── */
+.tree-container{
+  background:var(--bg2);border:0.5px solid var(--bdr2);
+  border-radius:10px;padding:24px;margin:20px 0;
+  font-family:var(--mono);font-size:13px;
+}
+.tree-node{
+  cursor:pointer;padding:4px 10px;border-radius:6px;
+  transition:background .12s;display:inline-block;margin:2px;
+  border:0.5px solid transparent;
+}
+.tree-node:hover{background:var(--bg3);border-color:var(--bdr)}
+.tree-node.hl-parent{background:#EEEDFE;color:#3C3489;border-color:#AFA9EC}
+.tree-node.hl-child{background:#E1F5EE;color:#085041;border-color:#5DCAA5}
+.tree-node.hl-sibling{background:#FAEEDA;color:#633806;border-color:#EF9F27}
+.tree-node.hl-current{background:#5040CC;color:#fff;border-color:#5040CC}
+.tree-level{margin-left:28px;border-left:1px dashed var(--bdr2);padding-left:8px}
+.tree-connector{font-size:11px;color:var(--ink3);margin-right:4px}
+.tree-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:14px;border-top:0.5px solid var(--bdr)}
+.legend-dot{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+/* ── Event demo ── */
+.event-demo{
+  background:var(--bg2);border:0.5px solid var(--bdr2);
+  border-radius:10px;padding:24px;margin:20px 0;
+}
+.demo-btn{
+  font-family:inherit;font-size:14px;font-weight:500;
+  padding:10px 22px;border-radius:8px;cursor:pointer;
+  border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink);
+  transition:all .15s;margin-right:8px;margin-bottom:8px;
+}
+.demo-btn:hover{background:var(--bg3);transform:translateY(-1px)}
+.demo-btn:active{transform:scale(.97)}
+.demo-btn.danger{background:var(--coral-pale);color:var(--coral);border-color:var(--coral)}
+.demo-btn.success{background:var(--teal-pale);color:var(--teal);border-color:var(--teal)}
+.event-log{
+  margin-top:16px;border-top:0.5px solid var(--bdr);padding-top:14px;
+  font-family:var(--mono);font-size:12px;min-height:60px;
+}
+.log-entry{
+  padding:3px 0;color:var(--ink2);
+  border-bottom:0.5px solid var(--bdr);
+  animation:fadeIn .2s ease;
+}
+.log-entry:last-child{border-bottom:none}
+.log-entry .ts{color:var(--ink3);margin-right:10px}
+.log-entry .ev{color:var(--accent);font-weight:500}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── DOM Live editor ── */
+.live-editor{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border:0.5px solid var(--bdr2);border-radius:10px;overflow:hidden;margin:20px 0;
+}
+.editor-pane{padding:16px;background:var(--bg2)}
+.editor-pane:first-child{border-right:0.5px solid var(--bdr2)}
+.editor-pane label{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:10px}
+textarea{
+  width:100%;font-family:var(--mono);font-size:12px;
+  background:var(--bg);border:0.5px solid var(--bdr2);
+  border-radius:6px;padding:10px;color:var(--ink);
+  resize:none;line-height:1.6;
+}
+textarea:focus{outline:none;border-color:var(--accent)}
+.preview-box{
+  min-height:80px;padding:12px;background:var(--bg);
+  border:0.5px solid var(--bdr2);border-radius:6px;
+  font-size:14px;
+}
+
+/* ── Concept cards ── */
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
+.concept-card{
+  background:var(--bg2);border:0.5px solid var(--bdr2);
+  border-radius:10px;padding:16px;
+}
+.concept-card .icon{font-size:20px;margin-bottom:8px}
+.concept-card h4{font-size:13px;font-weight:500;margin-bottom:6px}
+.concept-card p{font-size:12.5px;color:var(--ink2);line-height:1.6;margin:0}
+
+/* ── Method reference ── */
+.method-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:13px}
+.method-table th{font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);text-align:left;padding:8px 12px;background:var(--bg3);border-bottom:0.5px solid var(--bdr2)}
+.method-table td{padding:10px 12px;border-bottom:0.5px solid var(--bdr);vertical-align:top;line-height:1.5}
+.method-table tr:last-child td{border-bottom:none}
+.method-table tr:hover td{background:var(--bg2)}
+.badge{
+  display:inline-block;font-size:10.5px;font-weight:500;
+  padding:2px 7px;border-radius:4px;margin-right:4px;
+}
+.badge-read{background:var(--teal-pale);color:var(--teal)}
+.badge-write{background:var(--coral-pale);color:var(--coral)}
+.badge-find{background:var(--accent-pale);color:var(--accent)}
+.badge-event{background:var(--amber-pale);color:var(--amber)}
+
+/* ── Tab component ── */
+.tabs{margin:20px 0}
+.tab-list{display:flex;border-bottom:0.5px solid var(--bdr2);margin-bottom:0;gap:0}
+.tab-btn{
+  font-family:inherit;font-size:13px;color:var(--ink3);
+  background:none;border:none;border-bottom:2px solid transparent;
+  padding:8px 16px;cursor:pointer;transition:all .15s;margin-bottom:-0.5px;
+}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+.tab-panel{display:none;padding:20px 0 0}
+.tab-panel.active{display:block}
+
+/* ── Selector playground ── */
+.selector-demo{
+  background:var(--bg2);border:0.5px solid var(--bdr2);
+  border-radius:10px;overflow:hidden;margin:20px 0;
+}
+.selector-input-row{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 16px;background:var(--bg3);
+  border-bottom:0.5px solid var(--bdr2);
+}
+.selector-input-row input{
+  flex:1;font-family:var(--mono);font-size:13px;
+  background:var(--bg);border:0.5px solid var(--bdr2);
+  border-radius:6px;padding:8px 12px;color:var(--ink);
+}
+.selector-input-row input:focus{outline:none;border-color:var(--accent)}
+.selector-result-count{font-size:12px;color:var(--ink3);white-space:nowrap}
+.selector-body{padding:20px}
+.sel-el{
+  display:inline-block;padding:3px 8px;border-radius:4px;margin:2px;
+  font-family:var(--mono);font-size:12px;
+  background:var(--bg);border:0.5px solid var(--bdr);color:var(--ink);
+  transition:all .15s;
+}
+.sel-el.matched{background:var(--accent-pale);color:#3C3489;border-color:#AFA9EC;font-weight:500;transform:scale(1.04)}
+
+/* ── Quick ref ── */
+.qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:20px 0}
+.qr-card{background:var(--bg2);border:0.5px solid var(--bdr2);border-radius:10px;overflow:hidden}
+.qr-header{padding:10px 14px;background:var(--bg3);border-bottom:0.5px solid var(--bdr);font-size:12px;font-weight:500}
+.qr-body{padding:12px 14px;font-family:var(--mono);font-size:11.5px;line-height:1.8;color:var(--ink2)}
+.qr-body span{color:var(--accent)}
+
+/* ── Sticky section header ── */
+.section-eyebrow{
+  font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:8px;
+}
+
+@media(max-width:700px){
+  .sidebar{display:none}
+  .main{padding:28px 20px 60px}
+  .live-editor{grid-template-columns:1fr}
+  .editor-pane:first-child{border-right:none;border-bottom:0.5px solid var(--bdr2)}
+}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="prog"></div>
+<div class="shell">
+
+<!-- Sidebar -->
+<nav class="sidebar">
+  <div class="sidebar-title">Contents</div>
+  <a class="nav-item active" data-sec="sec-0" onclick="scrollTo('sec-0')">Introduction</a>
+  <a class="nav-item" data-sec="sec-1" onclick="scrollTo('sec-1')">What is the DOM?</a>
+  <a class="nav-item" data-sec="sec-2" onclick="scrollTo('sec-2')">The Tree Structure</a>
+  <a class="nav-item" data-sec="sec-3" onclick="scrollTo('sec-3')">Nodes & Elements</a>
+  <a class="nav-item" data-sec="sec-4" onclick="scrollTo('sec-4')">Selecting Elements</a>
+  <a class="nav-item" data-sec="sec-5" onclick="scrollTo('sec-5')">Reading & Modifying</a>
+  <a class="nav-item" data-sec="sec-6" onclick="scrollTo('sec-6')">Creating & Removing</a>
+  <a class="nav-item" data-sec="sec-7" onclick="scrollTo('sec-7')">Events</a>
+  <a class="nav-item" data-sec="sec-8" onclick="scrollTo('sec-8')">Quick Reference</a>
+</nav>
+
+<!-- Main -->
+<main class="main">
+
+<!-- ─── INTRO ─── -->
+<section class="section" id="sec-0">
+  <div class="section-eyebrow">Complete Study Notes</div>
+  <h1>The <em>DOM</em> — Document Object Model</h1>
+  <p class="subtitle">Everything you need to understand, select, modify, and listen to webpages with JavaScript — written for absolute beginners, built to last.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="icon">🏗️</div>
+      <h4>What it is</h4>
+      <p>A living, programmable map of your webpage that the browser builds from HTML</p>
+    </div>
+    <div class="concept-card">
+      <div class="icon">🌳</div>
+      <h4>How it's structured</h4>
+      <p>A tree of nodes — every tag, text, and comment has a place and relationships</p>
+    </div>
+    <div class="concept-card">
+      <div class="icon">🎯</div>
+      <h4>How you use it</h4>
+      <p>Select elements, read/change their content, create new ones, respond to clicks</p>
+    </div>
+    <div class="concept-card">
+      <div class="icon">⚡</div>
+      <h4>Why it matters</h4>
+      <p>Without it, websites would be static documents — no interactivity whatsoever</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHAT IS THE DOM ─── -->
+<section class="section" id="sec-1">
+  <h2>1 · What is the DOM and why does it exist?</h2>
+
+  <p>When your browser downloads a webpage, it receives a plain <strong>text file</strong> full of HTML tags. That text file is inert — it's just characters. The browser needs to convert that into something it can display, and something JavaScript can interact with.</p>
+
+  <p>The browser does this by reading the HTML and constructing the <strong>DOM</strong> — an in-memory, tree-shaped representation of the whole page. Think of it as the browser "assembling" the page from the flat text instructions.</p>
+
+  <div class="callout callout-analogy">
+    <div class="callout-label">Analogy — IKEA Furniture</div>
+    <p>HTML is the flat-pack box — just parts and instructions. The DOM is the <em>assembled furniture</em>. Once assembled, you can touch it, repaint it, move it. JavaScript talks to the DOM, not the raw HTML text.</p>
+  </div>
+
+  <div class="callout callout-key">
+    <div class="callout-label">The Core Idea</div>
+    <p><strong>HTML</strong> = the blueprint (text file the browser receives)<br>
+    <strong>DOM</strong> = the living, interactive structure the browser builds from it<br>
+    <strong>JavaScript</strong> = the language you use to read and change the DOM</p>
+  </div>
+
+  <p>This separation matters because: if you open DevTools and change text on a webpage, you're changing the <em>DOM</em> — not the original HTML file. Refresh the page and the HTML file loads fresh, rebuilding the DOM from scratch.</p>
+</section>
+
+<!-- ─── TREE STRUCTURE ─── -->
+<section class="section" id="sec-2">
+  <h2>2 · The Tree Structure</h2>
+
+  <p>The DOM is organized exactly like a <strong>family tree</strong>. Every element has a parent (the element containing it), children (elements inside it), and siblings (other elements at the same level with the same parent).</p>
+
+  <p>Here's a simple HTML page and its DOM tree. Click any node to see its relationships highlighted:</p>
+
+  <div class="tree-container">
+    <div id="tree-root"></div>
+    <div class="tree-legend">
+      <span class="legend-dot"><span class="dot" style="background:#5040CC"></span> Selected</span>
+      <span class="legend-dot"><span class="dot" style="background:#9FE1CB"></span> Children</span>
+      <span class="legend-dot"><span class="dot" style="background:#AFA9EC"></span> Parent</span>
+      <span class="legend-dot"><span class="dot" style="background:#FAC775"></span> Siblings</span>
+    </div>
+    <p id="tree-desc" style="margin-top:14px;font-size:13px;color:var(--ink3);font-style:italic">Click a node to explore its relationships</p>
+  </div>
+
+  <div class="callout callout-tip">
+    <div class="callout-label">Remember This</div>
+    <p>The topmost node is always <code class="ic">document</code>. It's the entry point to everything on the page. When you write JavaScript, you always start from <code class="ic">document</code> to find elements.</p>
+  </div>
+
+  <p>The technical term for this shape is a <strong>tree</strong> because it has one root at the top (<code class="ic">document</code>), branches spreading downward (<code class="ic">html</code>, <code class="ic">head</code>, <code class="ic">body</code>), and leaves at the tips (text nodes, deeply nested elements).</p>
+</section>
+
+<!-- ─── NODES & ELEMENTS ─── -->
+<section class="section" id="sec-3">
+  <h2>3 · Nodes, Elements, and Their Relationships</h2>
+
+  <p>Everything in the DOM tree is called a <strong>node</strong>. But there are different <em>kinds</em> of nodes:</p>
+
+  <table class="method-table">
+    <thead><tr><th>Node Type</th><th>What it is</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Element node</strong></td><td>An HTML tag</td><td><code class="ic">&lt;p&gt;</code>, <code class="ic">&lt;div&gt;</code>, <code class="ic">&lt;button&gt;</code></td></tr>
+      <tr><td><strong>Text node</strong></td><td>The text inside an element</td><td><code class="ic">"Hello World"</code></td></tr>
+      <tr><td><strong>Comment node</strong></td><td>HTML comments</td><td><code class="ic">&lt;!-- this is a comment --&gt;</code></td></tr>
+      <tr><td><strong>Document node</strong></td><td>The root of everything</td><td><code class="ic">document</code> itself</td></tr>
+    </tbody>
+  </table>
+
+  <p>When developers say <strong>"element"</strong>, they almost always mean an Element node — one of your HTML tags. You'll work with elements 95% of the time.</p>
+
+  <h3>Relationship vocabulary</h3>
+  <p>Given this HTML:</p>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">HTML</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><code><span class="c-tag">&lt;body&gt;</span>              <span class="c-comment">&lt;!-- body is the PARENT of both ul and p --&gt;</span>
+  <span class="c-tag">&lt;ul</span> <span class="c-attr">id</span>=<span class="c-val">"list"</span><span class="c-tag">&gt;</span>       <span class="c-comment">&lt;!-- ul is a CHILD of body, SIBLING of p --&gt;</span>
+    <span class="c-tag">&lt;li&gt;</span>Apple<span class="c-tag">&lt;/li&gt;</span>    <span class="c-comment">&lt;!-- li is a CHILD of ul, SIBLING of other li's --&gt;</span>
+    <span class="c-tag">&lt;li&gt;</span>Banana<span class="c-tag">&lt;/li&gt;</span>
+    <span class="c-tag">&lt;li&gt;</span>Cherry<span class="c-tag">&lt;/li&gt;</span>
+  <span class="c-tag">&lt;/ul&gt;</span>
+  <span class="c-tag">&lt;p&gt;</span>A paragraph.<span class="c-tag">&lt;/p&gt;</span>  <span class="c-comment">&lt;!-- p is a CHILD of body, SIBLING of ul --&gt;</span>
+<span class="c-tag">&lt;/body&gt;</span></code></pre>
+  </div>
+
+  <div class="callout callout-key">
+    <div class="callout-label">Key Relationships</div>
+    <p><strong>Parent:</strong> The element directly containing another element<br>
+    <strong>Child:</strong> An element directly inside another element<br>
+    <strong>Sibling:</strong> Elements at the same level with the same parent<br>
+    <strong>Ancestor:</strong> Any element above in the tree (parent, grandparent, etc.)<br>
+    <strong>Descendant:</strong> Any element below in the tree (child, grandchild, etc.)</p>
+  </div>
+</section>
+
+<!-- ─── SELECTING ELEMENTS ─── -->
+<section class="section" id="sec-4">
+  <h2>4 · Selecting Elements</h2>
+
+  <p>Before you can do anything to an element, you need to <em>find it</em>. JavaScript gives you several tools for this. They all start from <code class="ic">document</code>.</p>
+
+  <div class="tabs">
+    <div class="tab-list">
+      <button class="tab-btn active" onclick="switchTab(this,'tab-qs')">querySelector</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-id')">getElementById</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-qsa')">querySelectorAll</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-other')">Others</button>
+    </div>
+    <div class="tab-panel active" id="tab-qs">
+      <p><strong>querySelector</strong> finds the <em>first</em> element matching a CSS selector. It's the most flexible and modern method — use this one most often.</p>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code><span class="c-comment">// Select by tag name — finds the first &lt;h1&gt; on the page</span>
+<span class="c-kw">const</span> heading = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'h1'</span>);
+
+<span class="c-comment">// Select by ID — finds &lt;div id="banner"&gt;</span>
+<span class="c-kw">const</span> banner = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'#banner'</span>);
+
+<span class="c-comment">// Select by class — finds the first element with class="card"</span>
+<span class="c-kw">const</span> card = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'.card'</span>);
+
+<span class="c-comment">// Select by attribute — finds &lt;input type="email"&gt;</span>
+<span class="c-kw">const</span> emailInput = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'input[type="email"]'</span>);
+
+<span class="c-comment">// Combine selectors — child inside a parent</span>
+<span class="c-kw">const</span> navLink = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'nav a.active'</span>);
+<span class="c-comment">// ↑ This means: find an &lt;a&gt; with class "active" that's inside a &lt;nav&gt;</span></code></pre>
+      </div>
+      <div class="callout callout-warn">
+        <div class="callout-label">Watch Out</div>
+        <p>If no element is found, <code class="ic">querySelector</code> returns <code class="ic">null</code>. If you try to use a null element (e.g. <code class="ic">null.textContent</code>), JavaScript will throw an error. Always check if an element exists first when needed.</p>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-id">
+      <p><strong>getElementById</strong> finds exactly one element by its <code class="ic">id</code> attribute. It's very fast because IDs are unique — there should only be one per page.</p>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code><span class="c-comment">// Finds &lt;section id="about"&gt; — note: NO # symbol here!</span>
+<span class="c-kw">const</span> aboutSection = <span class="c-fn">document</span>.<span class="c-method">getElementById</span>(<span class="c-str">'about'</span>);
+
+<span class="c-comment">// Compare: querySelector NEEDS the # because it uses CSS syntax</span>
+<span class="c-kw">const</span> same = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'#about'</span>);
+<span class="c-comment">// Both do the same thing, but getElementById is slightly faster</span></code></pre>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-qsa">
+      <p><strong>querySelectorAll</strong> returns <em>all</em> matching elements as a NodeList — like an array. Use a <code class="ic">forEach</code> loop to act on each one.</p>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code><span class="c-comment">// Gets ALL &lt;li&gt; elements on the page as a NodeList</span>
+<span class="c-kw">const</span> allItems = <span class="c-fn">document</span>.<span class="c-method">querySelectorAll</span>(<span class="c-str">'li'</span>);
+
+<span class="c-comment">// Loop through each one and log its text</span>
+allItems.<span class="c-method">forEach</span>(<span class="c-kw">function</span>(item) {
+  <span class="c-fn">console</span>.<span class="c-method">log</span>(item.textContent); <span class="c-comment">// logs "Apple", "Banana", "Cherry"</span>
+});
+
+<span class="c-comment">// Gets all elements with class "highlight"</span>
+<span class="c-kw">const</span> highlights = <span class="c-fn">document</span>.<span class="c-method">querySelectorAll</span>(<span class="c-str">'.highlight'</span>);
+<span class="c-fn">console</span>.<span class="c-method">log</span>(highlights.length); <span class="c-comment">// tells you how many were found</span></code></pre>
+      </div>
+      <div class="callout callout-tip">
+        <div class="callout-label">Pro Tip</div>
+        <p>A NodeList looks like an array, but it isn't quite one. It has <code class="ic">forEach</code> but not all array methods. To get full array powers, convert it: <code class="ic">Array.from(nodeList)</code></p>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-other">
+      <table class="method-table">
+        <thead><tr><th>Method</th><th>Returns</th><th>Use when…</th></tr></thead>
+        <tbody>
+          <tr><td><code class="ic">getElementsByClassName('name')</code></td><td>Live HTMLCollection</td><td>You need a live-updating list by class</td></tr>
+          <tr><td><code class="ic">getElementsByTagName('p')</code></td><td>Live HTMLCollection</td><td>You want all of a certain tag, live-updating</td></tr>
+          <tr><td><code class="ic">element.closest('.parent')</code></td><td>Single element or null</td><td>You have a child and want to find an ancestor</td></tr>
+          <tr><td><code class="ic">element.children</code></td><td>HTMLCollection of children</td><td>You want all direct children of an element</td></tr>
+          <tr><td><code class="ic">element.parentElement</code></td><td>Single element</td><td>You want the direct parent of an element</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>Selector playground</h3>
+  <p>Type a CSS selector below and see which elements match in the demo HTML:</p>
+  <div class="selector-demo">
+    <div class="selector-input-row">
+      <code class="ic">document.querySelector</code>
+      <input type="text" id="sel-input" value="p" placeholder="e.g.  h1  .card  #title  li" oninput="runSelector()">
+      <span class="selector-result-count" id="sel-count">— matches</span>
+    </div>
+    <div class="selector-body" id="sel-body"></div>
+  </div>
+</section>
+
+<!-- ─── READ & MODIFY ─── -->
+<section class="section" id="sec-5">
+  <h2>5 · Reading and Modifying Content, Attributes, and Styles</h2>
+
+  <p>Once you've selected an element, you can read what's in it and change it — without reloading the page.</p>
+
+  <h3>Text content</h3>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><code><span class="c-kw">const</span> para = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'p'</span>); <span class="c-comment">// find the first &lt;p&gt;</span>
+
+<span class="c-comment">// READ — textContent gives you just the text, no HTML tags</span>
+<span class="c-fn">console</span>.<span class="c-method">log</span>(para.textContent); <span class="c-comment">// "Hello World"</span>
+
+<span class="c-comment">// WRITE — replace the text inside the element</span>
+para.textContent = <span class="c-str">"My new text!"</span>;
+<span class="c-comment">// The page now shows "My new text!" instead of "Hello World"</span>
+
+<span class="c-comment">// innerHTML — reads/writes HTML including tags</span>
+para.innerHTML = <span class="c-str">"I am &lt;strong&gt;bold&lt;/strong&gt; now"</span>;
+<span class="c-comment">// Use carefully: setting innerHTML with user input is a security risk!</span></code></pre>
+  </div>
+
+  <h3>Attributes</h3>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><code><span class="c-kw">const</span> link = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'a'</span>); <span class="c-comment">// find first &lt;a&gt; tag</span>
+
+<span class="c-comment">// Read an attribute</span>
+<span class="c-fn">console</span>.<span class="c-method">log</span>(link.<span class="c-method">getAttribute</span>(<span class="c-str">'href'</span>));     <span class="c-comment">// "https://example.com"</span>
+
+<span class="c-comment">// Set an attribute — changes where the link goes</span>
+link.<span class="c-method">setAttribute</span>(<span class="c-str">'href'</span>, <span class="c-str">'https://google.com'</span>);
+
+<span class="c-comment">// Remove an attribute entirely</span>
+link.<span class="c-method">removeAttribute</span>(<span class="c-str">'target'</span>);
+
+<span class="c-comment">// Shortcut: many common attributes work as direct properties</span>
+<span class="c-fn">console</span>.<span class="c-method">log</span>(link.href);   <span class="c-comment">// same as getAttribute('href')</span>
+link.href = <span class="c-str">'https://google.com'</span>;  <span class="c-comment">// same as setAttribute('href', ...)</span>
+
+<span class="c-comment">// The 'id', 'src', 'alt', 'value', 'checked' all work this way too</span></code></pre>
+  </div>
+
+  <h3>CSS classes</h3>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><code><span class="c-kw">const</span> box = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'.box'</span>);
+
+<span class="c-comment">// classList lets you work with classes individually — preferred method</span>
+box.classList.<span class="c-method">add</span>(<span class="c-str">'visible'</span>);      <span class="c-comment">// adds "visible" to its classes</span>
+box.classList.<span class="c-method">remove</span>(<span class="c-str">'hidden'</span>);    <span class="c-comment">// removes "hidden" from its classes</span>
+box.classList.<span class="c-method">toggle</span>(<span class="c-str">'active'</span>);    <span class="c-comment">// adds if absent, removes if present</span>
+box.classList.<span class="c-method">contains</span>(<span class="c-str">'visible'</span>); <span class="c-comment">// returns true or false</span>
+
+<span class="c-comment">// Example: toggle a dropdown menu open/closed on click</span>
+<span class="c-kw">const</span> menu = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'.menu'</span>);
+menu.classList.<span class="c-method">toggle</span>(<span class="c-str">'open'</span>);
+<span class="c-comment">// Your CSS handles the visual: .menu.open { display: block; }</span></code></pre>
+  </div>
+
+  <h3>Inline styles</h3>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><code><span class="c-kw">const</span> box = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'.box'</span>);
+
+<span class="c-comment">// Set inline styles — CSS property names become camelCase in JS</span>
+<span class="c-comment">// CSS: background-color → JS: backgroundColor</span>
+<span class="c-comment">// CSS: font-size → JS: fontSize</span>
+<span class="c-comment">// CSS: border-radius → JS: borderRadius</span>
+
+box.style.backgroundColor = <span class="c-str">'#ff0000'</span>;
+box.style.fontSize = <span class="c-str">'24px'</span>;
+box.style.display = <span class="c-str">'none'</span>;    <span class="c-comment">// hides the element!</span>
+box.style.display = <span class="c-str">''</span>;         <span class="c-comment">// removes the inline style, restores CSS</span>
+
+<span class="c-comment">// TIP: Prefer using classList for toggling visual states.</span>
+<span class="c-comment">// Only use .style for dynamic values like exact pixel positions.</span></code></pre>
+  </div>
+
+  <h3>Live DOM editor</h3>
+  <p>Edit the JavaScript below and see the result update live:</p>
+  <div class="live-editor">
+    <div class="editor-pane">
+      <label>JavaScript (runs on change)</label>
+      <textarea id="live-js" rows="8" oninput="runLive()" spellcheck="false">// Select the preview element
+const el = document.querySelector('#live-target');
+
+// Modify it!
+el.textContent = 'Hello from JavaScript!';
+el.style.color = '#5040CC';
+el.style.fontWeight = '500';
+el.style.fontSize = '18px';</textarea>
+    </div>
+    <div class="editor-pane">
+      <label>Live preview</label>
+      <div class="preview-box" id="live-preview">
+        <p id="live-target">I'm the target element</p>
+      </div>
+      <div id="live-error" style="margin-top:8px;font-size:12px;color:var(--coral);font-family:var(--mono);min-height:18px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CREATE & REMOVE ─── -->
+<section class="section" id="sec-6">
+  <h2>6 · Creating, Inserting, and Removing Elements Dynamically</h2>
+
+  <p>This is where the DOM becomes truly powerful. You can build new HTML elements entirely in JavaScript — no HTML file changes needed — and add them to the page on the fly.</p>
+
+  <h3>The three-step pattern</h3>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><code><span class="c-comment">// STEP 1 — Create the element (it exists in memory, not yet on page)</span>
+<span class="c-kw">const</span> newPara = <span class="c-fn">document</span>.<span class="c-method">createElement</span>(<span class="c-str">'p'</span>);
+<span class="c-comment">// We now have a &lt;p&gt;&lt;/p&gt; element floating in memory</span>
+
+<span class="c-comment">// STEP 2 — Configure it (add text, classes, attributes...)</span>
+newPara.textContent = <span class="c-str">'I was made by JavaScript!'</span>;
+newPara.classList.<span class="c-method">add</span>(<span class="c-str">'dynamic-paragraph'</span>);
+newPara.style.color = <span class="c-str">'steelblue'</span>;
+
+<span class="c-comment">// STEP 3 — Insert it into the page</span>
+<span class="c-kw">const</span> container = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'#main'</span>);
+container.<span class="c-method">appendChild</span>(newPara);
+<span class="c-comment">// Now it appears at the END of #main in the DOM</span></code></pre>
+  </div>
+
+  <h3>Inserting in different positions</h3>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><code><span class="c-kw">const</span> list = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'ul'</span>);
+<span class="c-kw">const</span> newItem = <span class="c-fn">document</span>.<span class="c-method">createElement</span>(<span class="c-str">'li'</span>);
+newItem.textContent = <span class="c-str">'New item!'</span>;
+
+<span class="c-comment">// Append — adds to the END of the parent</span>
+list.<span class="c-method">appendChild</span>(newItem);
+
+<span class="c-comment">// Prepend — adds to the START of the parent</span>
+list.<span class="c-method">prepend</span>(newItem);
+
+<span class="c-comment">// insertBefore — insert before a specific existing child</span>
+<span class="c-kw">const</span> secondItem = list.<span class="c-method">querySelector</span>(<span class="c-str">'li:nth-child(2)'</span>);
+list.<span class="c-method">insertBefore</span>(newItem, secondItem); <span class="c-comment">// inserts before secondItem</span>
+
+<span class="c-comment">// insertAdjacentHTML — the Swiss army knife of insertion</span>
+<span class="c-comment">// Position options: 'beforebegin', 'afterbegin', 'beforeend', 'afterend'</span>
+list.<span class="c-method">insertAdjacentHTML</span>(<span class="c-str">'beforeend'</span>, <span class="c-str">'&lt;li&gt;Another item&lt;/li&gt;'</span>);</code></pre>
+  </div>
+
+  <h3>Removing elements</h3>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><code><span class="c-comment">// Modern way — call .remove() directly on the element</span>
+<span class="c-kw">const</span> banner = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'#banner'</span>);
+banner.<span class="c-method">remove</span>(); <span class="c-comment">// gone from the page!</span>
+
+<span class="c-comment">// Older way — remove via parent (still useful to know)</span>
+<span class="c-kw">const</span> item = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'li'</span>);
+item.parentElement.<span class="c-method">removeChild</span>(item); <span class="c-comment">// same effect</span>
+
+<span class="c-comment">// Clear ALL children of an element</span>
+<span class="c-kw">const</span> container = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'#results'</span>);
+container.innerHTML = <span class="c-str">''</span>; <span class="c-comment">// fast way to empty an element</span></code></pre>
+  </div>
+
+  <h3>Full example — a dynamic to-do list</h3>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><code><span class="c-comment">// Assume this HTML exists:
+// &lt;input id="task-input" type="text"&gt;
+// &lt;button id="add-btn"&gt;Add&lt;/button&gt;
+// &lt;ul id="task-list"&gt;&lt;/ul&gt;</span>
+
+<span class="c-kw">const</span> input = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'#task-input'</span>);
+<span class="c-kw">const</span> addBtn = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'#add-btn'</span>);
+<span class="c-kw">const</span> list = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'#task-list'</span>);
+
+addBtn.<span class="c-method">addEventListener</span>(<span class="c-str">'click'</span>, <span class="c-kw">function</span>() {
+  <span class="c-comment">// 1. Read the text from the input</span>
+  <span class="c-kw">const</span> taskText = input.value.trim(); <span class="c-comment">// .trim() removes leading/trailing spaces</span>
+  
+  <span class="c-kw">if</span> (taskText === <span class="c-str">''</span>) <span class="c-kw">return</span>; <span class="c-comment">// stop if input was empty</span>
+  
+  <span class="c-comment">// 2. Create a new list item</span>
+  <span class="c-kw">const</span> newItem = <span class="c-fn">document</span>.<span class="c-method">createElement</span>(<span class="c-str">'li'</span>);
+  newItem.textContent = taskText;
+  
+  <span class="c-comment">// 3. Add a delete button inside the list item</span>
+  <span class="c-kw">const</span> deleteBtn = <span class="c-fn">document</span>.<span class="c-method">createElement</span>(<span class="c-str">'button'</span>);
+  deleteBtn.textContent = <span class="c-str">'Delete'</span>;
+  deleteBtn.<span class="c-method">addEventListener</span>(<span class="c-str">'click'</span>, <span class="c-kw">function</span>() {
+    newItem.<span class="c-method">remove</span>(); <span class="c-comment">// removes this specific item when clicked</span>
+  });
+  newItem.<span class="c-method">appendChild</span>(deleteBtn);
+  
+  <span class="c-comment">// 4. Add to the list and clear the input</span>
+  list.<span class="c-method">appendChild</span>(newItem);
+  input.value = <span class="c-str">''</span>;
+});</code></pre>
+  </div>
+</section>
+
+<!-- ─── EVENTS ─── -->
+<section class="section" id="sec-7">
+  <h2>7 · How Events Work</h2>
+
+  <p>An <strong>event</strong> is something that happens — a click, a keystroke, the page finishing loading, the mouse moving. The DOM lets you <em>listen</em> for these events and run code when they occur.</p>
+
+  <div class="callout callout-analogy">
+    <div class="callout-label">Analogy — a Smoke Detector</div>
+    <p>A smoke detector is always on, <em>listening</em> for smoke. When it detects the event (smoke), it <em>fires</em> a response (the alarm). Your event listener works exactly the same way: always listening, fires a function when the event happens.</p>
+  </div>
+
+  <h3>addEventListener — the right way to handle events</h3>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><code><span class="c-comment">// The pattern:
+// element.addEventListener('event-name', functionToRun);</span>
+
+<span class="c-kw">const</span> btn = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'#my-btn'</span>);
+
+btn.<span class="c-method">addEventListener</span>(<span class="c-str">'click'</span>, <span class="c-kw">function</span>() {
+  <span class="c-fn">console</span>.<span class="c-method">log</span>(<span class="c-str">'The button was clicked!'</span>);
+});
+
+<span class="c-comment">// Using an arrow function — exact same thing, shorter syntax</span>
+btn.<span class="c-method">addEventListener</span>(<span class="c-str">'click'</span>, () => {
+  <span class="c-fn">console</span>.<span class="c-method">log</span>(<span class="c-str">'Clicked!'</span>);
+});</code></pre>
+  </div>
+
+  <h3>The event object</h3>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><code><span class="c-comment">// When an event fires, JavaScript automatically passes an "event object"
+// to your function. It contains details about what happened.</span>
+
+btn.<span class="c-method">addEventListener</span>(<span class="c-str">'click'</span>, <span class="c-kw">function</span>(event) {
+  <span class="c-comment">// 'event' (or 'e' for short) is the event object</span>
+  <span class="c-fn">console</span>.<span class="c-method">log</span>(event.type);   <span class="c-comment">// "click" — what kind of event</span>
+  <span class="c-fn">console</span>.<span class="c-method">log</span>(event.target);  <span class="c-comment">// the element that was clicked</span>
+});
+
+<span class="c-comment">// For keyboard events</span>
+<span class="c-fn">document</span>.<span class="c-method">addEventListener</span>(<span class="c-str">'keydown'</span>, <span class="c-kw">function</span>(event) {
+  <span class="c-fn">console</span>.<span class="c-method">log</span>(event.key);    <span class="c-comment">// "a", "Enter", "ArrowUp", etc.</span>
+  <span class="c-kw">if</span> (event.key === <span class="c-str">'Enter'</span>) {
+    <span class="c-fn">console</span>.<span class="c-method">log</span>(<span class="c-str">'Enter was pressed!'</span>);
+  }
+});
+
+<span class="c-comment">// Prevent the default browser behaviour (e.g. stop a form submitting)</span>
+form.<span class="c-method">addEventListener</span>(<span class="c-str">'submit'</span>, <span class="c-kw">function</span>(event) {
+  event.<span class="c-method">preventDefault</span>(); <span class="c-comment">// stops the page from reloading!</span>
+  <span class="c-comment">// now handle the form data yourself</span>
+});</code></pre>
+  </div>
+
+  <h3>Common events reference</h3>
+  <table class="method-table">
+    <thead><tr><th>Event name</th><th>Fires when…</th><th>Common use</th></tr></thead>
+    <tbody>
+      <tr><td><code class="ic">click</code></td><td>User clicks an element</td><td>Buttons, links, any interactive element</td></tr>
+      <tr><td><code class="ic">dblclick</code></td><td>User double-clicks</td><td>Editing text in place</td></tr>
+      <tr><td><code class="ic">mouseover</code></td><td>Mouse enters an element</td><td>Hover effects</td></tr>
+      <tr><td><code class="ic">mouseout</code></td><td>Mouse leaves an element</td><td>Removing hover effects</td></tr>
+      <tr><td><code class="ic">keydown</code></td><td>A key is pressed</td><td>Keyboard shortcuts, form validation</td></tr>
+      <tr><td><code class="ic">keyup</code></td><td>A key is released</td><td>Live search / filtering</td></tr>
+      <tr><td><code class="ic">input</code></td><td>Input value changes</td><td>Live character count, validation</td></tr>
+      <tr><td><code class="ic">change</code></td><td>Input loses focus with new value</td><td>Select dropdowns, checkboxes</td></tr>
+      <tr><td><code class="ic">submit</code></td><td>Form is submitted</td><td>Validate + handle form data</td></tr>
+      <tr><td><code class="ic">DOMContentLoaded</code></td><td>HTML parsed, DOM ready</td><td>Run JS after page loads</td></tr>
+      <tr><td><code class="ic">scroll</code></td><td>User scrolls</td><td>Sticky headers, infinite scroll</td></tr>
+      <tr><td><code class="ic">resize</code></td><td>Window is resized</td><td>Responsive layout adjustments</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Event delegation — a powerful pattern</h3>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><code><span class="c-comment">// Problem: you have 100 list items — adding a listener to each is wasteful.
+// Solution: add ONE listener to the parent, let events "bubble up".</span>
+
+<span class="c-kw">const</span> list = <span class="c-fn">document</span>.<span class="c-method">querySelector</span>(<span class="c-str">'#task-list'</span>);
+
+list.<span class="c-method">addEventListener</span>(<span class="c-str">'click'</span>, <span class="c-kw">function</span>(event) {
+  <span class="c-comment">// event.target is the SPECIFIC element that was clicked</span>
+  <span class="c-comment">// .closest() searches up the tree for a matching ancestor</span>
+  
+  <span class="c-kw">const</span> clickedItem = event.target.<span class="c-method">closest</span>(<span class="c-str">'li'</span>);
+  
+  <span class="c-kw">if</span> (clickedItem) {
+    clickedItem.classList.<span class="c-method">toggle</span>(<span class="c-str">'done'</span>); <span class="c-comment">// toggle the "done" class</span>
+  }
+});
+<span class="c-comment">// This works for items that don't exist yet — perfect for dynamic lists!</span></code></pre>
+  </div>
+
+  <h3>Interactive event playground</h3>
+  <p>Try the buttons below — every event fires and gets logged:</p>
+  <div class="event-demo">
+    <button class="demo-btn" id="evt-click">Click me</button>
+    <button class="demo-btn" id="evt-dbl">Double-click me</button>
+    <button class="demo-btn" id="evt-hover">Hover over me</button>
+    <input type="text" id="evt-key" placeholder="Type here…" style="padding:8px 12px;font-family:inherit;font-size:14px;border:0.5px solid var(--bdr2);border-radius:8px;background:var(--bg);color:var(--ink)">
+    <div class="event-log" id="event-log"><div style="color:var(--ink3);font-size:12px;font-style:italic">Events will appear here…</div></div>
+  </div>
+</section>
+
+<!-- ─── QUICK REFERENCE ─── -->
+<section class="section" id="sec-8">
+  <h2>8 · Quick Reference</h2>
+  <p>Your cheat sheet — everything in one place, organized by what you're trying to do:</p>
+
+  <div class="qr-grid">
+    <div class="qr-card">
+      <div class="qr-header">🔍 Selecting elements</div>
+      <div class="qr-body">
+        <span>document.</span>querySelector<span>('.class')</span><br>
+        <span>document.</span>querySelector<span>('#id')</span><br>
+        <span>document.</span>querySelectorAll<span>('p')</span><br>
+        <span>document.</span>getElementById<span>('id')</span><br>
+        element.<span>closest</span><span>('.ancestor')</span><br>
+        element.<span>children</span><br>
+        element.<span>parentElement</span>
+      </div>
+    </div>
+    <div class="qr-card">
+      <div class="qr-header">📝 Reading & writing content</div>
+      <div class="qr-body">
+        element.<span>textContent</span><br>
+        element.<span>innerHTML</span><br>
+        element.<span>value</span> (inputs)<br>
+        element.<span>getAttribute</span><span>('href')</span><br>
+        element.<span>setAttribute</span><span>('src', '...')</span><br>
+        element.<span>removeAttribute</span><span>('alt')</span>
+      </div>
+    </div>
+    <div class="qr-card">
+      <div class="qr-header">🎨 Styling & classes</div>
+      <div class="qr-body">
+        element.classList.<span>add</span><span>('name')</span><br>
+        element.classList.<span>remove</span><span>('name')</span><br>
+        element.classList.<span>toggle</span><span>('name')</span><br>
+        element.classList.<span>contains</span><span>('name')</span><br>
+        element.style.<span>color</span> = <span>'red'</span><br>
+        element.style.<span>fontSize</span> = <span>'16px'</span>
+      </div>
+    </div>
+    <div class="qr-card">
+      <div class="qr-header">🏗️ Creating & inserting</div>
+      <div class="qr-body">
+        <span>document.</span>createElement<span>('div')</span><br>
+        parent.<span>appendChild</span><span>(child)</span><br>
+        parent.<span>prepend</span><span>(child)</span><br>
+        parent.<span>insertBefore</span><span>(new, ref)</span><br>
+        el.<span>insertAdjacentHTML</span><span>('beforeend', html)</span>
+      </div>
+    </div>
+    <div class="qr-card">
+      <div class="qr-header">🗑️ Removing elements</div>
+      <div class="qr-body">
+        element.<span>remove</span><span>()</span><br>
+        parent.<span>removeChild</span><span>(child)</span><br>
+        element.<span>innerHTML</span> = <span>''</span> (empty)
+      </div>
+    </div>
+    <div class="qr-card">
+      <div class="qr-header">⚡ Events</div>
+      <div class="qr-body">
+        el.<span>addEventListener</span><span>('click', fn)</span><br>
+        el.<span>removeEventListener</span><span>('click', fn)</span><br>
+        event.<span>target</span> (clicked element)<br>
+        event.<span>preventDefault</span><span>()</span><br>
+        event.<span>key</span> (for keydown)<br>
+        event.<span>stopPropagation</span><span>()</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-tip">
+    <div class="callout-label">The golden workflow</div>
+    <p>Almost every DOM task follows this pattern:<br>
+    <strong>1. Select</strong> — find the element(s) you care about<br>
+    <strong>2. Read or Modify</strong> — get or set content, attributes, styles<br>
+    <strong>3. Listen</strong> — attach event listeners so you can respond to user actions<br>
+    <strong>4. Create</strong> — build new elements dynamically when needed</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+// ── Scroll & nav ──
+function scrollTo(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+window.addEventListener('scroll',function(){
+  const sections = document.querySelectorAll('.section');
+  const prog = document.getElementById('prog');
+  const scrollable = document.body.scrollHeight - window.innerHeight;
+  prog.style.width = (scrollable>0?window.scrollY/scrollable*100:0)+'%';
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-80)cur=s.id;});
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    n.classList.toggle('active',n.dataset.sec===cur);
+  });
+},{passive:true});
+
+// ── Tabs ──
+function switchTab(btn,panelId){
+  btn.closest('.tabs').querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.closest('.tabs').querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+// ── Copy code ──
+function copyCode(btn){
+  const text = btn.closest('.code-block').querySelector('pre').textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='Copied!';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},1800);
+  });
+}
+
+// ── DOM Tree ──
+const treeData={
+  id:'doc',label:'document',type:'root',children:[{
+    id:'html',label:'<html>',type:'el',children:[
+      {id:'head',label:'<head>',type:'el',children:[{id:'title',label:'<title>',type:'el',children:[{id:'t-text',label:'"My Page"',type:'text',children:[]}]}]},
+      {id:'body',label:'<body>',type:'el',children:[
+        {id:'h1',label:'<h1>',type:'el',children:[{id:'h1-text',label:'"Hello!"',type:'text',children:[]}]},
+        {id:'p',label:'<p>',type:'el',children:[{id:'p-text',label:'"Welcome"',type:'text',children:[]}]},
+        {id:'ul',label:'<ul>',type:'el',children:[
+          {id:'li1',label:'<li>',type:'el',children:[{id:'li1t',label:'"Apple"',type:'text',children:[]}]},
+          {id:'li2',label:'<li>',type:'el',children:[{id:'li2t',label:'"Banana"',type:'text',children:[]}]},
+        ]}
+      ]}
+    ]}
+  ]
+};
+
+let selected=null;
+function findNode(id,node){if(node.id===id)return node;for(const c of node.children){const f=findNode(id,c);if(f)return f;}return null;}
+function findParent(id,node,parent=null){if(node.id===id)return parent;for(const c of node.children){const f=findParent(id,c,node);if(f)return f;}return null;}
+function getSiblings(id){const p=findParent(id,treeData);if(!p)return[];return p.children.filter(c=>c.id!==id);}
+function getAllIds(node,acc=[]){acc.push(node.id);node.children.forEach(c=>getAllIds(c,acc));return acc;}
+
+function buildTree(node,level=0){
+  const div=document.createElement('div');
+  if(level>0)div.style.marginLeft='22px';
+  const row=document.createElement('div');row.style.display='flex';row.style.alignItems='center';
+  if(level>0){const sp=document.createElement('span');sp.className='tree-connector';sp.textContent='└ ';row.appendChild(sp);}
+  const nd=document.createElement('span');
+  nd.className='tree-node';nd.id='tn-'+node.id;
+  nd.textContent=node.label;
+  nd.style.fontWeight=node.type==='text'?'400':'500';
+  nd.style.fontStyle=node.type==='text'?'italic':'normal';
+  nd.style.opacity=node.type==='text'?'0.7':'1';
+  nd.onclick=()=>selectNode(node.id);
+  row.appendChild(nd);div.appendChild(row);
+  node.children.forEach(c=>div.appendChild(buildTree(c,level+1)));
+  return div;
+}
+
+function selectNode(id){
+  const all=getAllIds(treeData,[]);
+  all.forEach(nid=>{
+    const el=document.getElementById('tn-'+nid);
+    if(el)el.className='tree-node';
+  });
+  const node=findNode(id,treeData);
+  const parent=findParent(id,treeData);
+  const siblings=getSiblings(id);
+  const el=document.getElementById('tn-'+id);
+  if(el)el.classList.add('hl-current');
+  if(parent){const pe=document.getElementById('tn-'+parent.id);if(pe)pe.classList.add('hl-parent');}
+  node.children.forEach(c=>{const ce=document.getElementById('tn-'+c.id);if(ce)ce.classList.add('hl-child');});
+  siblings.forEach(s=>{const se=document.getElementById('tn-'+s.id);if(se)se.classList.add('hl-sibling');});
+  const desc=document.getElementById('tree-desc');
+  const pname=parent?parent.label:'none';
+  const cnames=node.children.map(c=>c.label).join(', ')||'none';
+  const snames=siblings.map(s=>s.label).join(', ')||'none';
+  desc.textContent=`${node.label}   Parent: ${pname}   Children: ${cnames}   Siblings: ${snames}`;
+}
+document.getElementById('tree-root').appendChild(buildTree(treeData));
+
+// ── Selector playground ──
+const selElements=[
+  {tag:'h1',id:'title',cls:'main-heading',text:'Page Title'},
+  {tag:'p',id:'intro',cls:'text',text:'Introduction paragraph'},
+  {tag:'p',id:'outro',cls:'text',text:'Closing paragraph'},
+  {tag:'li',id:'',cls:'item',text:'List item 1'},
+  {tag:'li',id:'',cls:'item active',text:'List item 2 (active)'},
+  {tag:'li',id:'',cls:'item',text:'List item 3'},
+  {tag:'a',id:'link1',cls:'nav-link',text:'Home link'},
+  {tag:'button',id:'cta',cls:'btn primary',text:'Click me'},
+  {tag:'img',id:'hero',cls:'media',text:'[image]'},
+  {tag:'input',id:'search',cls:'form-field',text:'[input]'},
+];
+const selBody=document.getElementById('sel-body');
+function buildSelectorDemo(){
+  selBody.innerHTML='';
+  selElements.forEach((e,i)=>{
+    const sp=document.createElement('span');
+    sp.className='sel-el';sp.id='sel-el-'+i;
+    sp.textContent=`<${e.tag}${e.id?' #'+e.id:''}${e.cls?' .'+e.cls.split(' ').join('.'):''}>`; 
+    sp.title=e.text;
+    selBody.appendChild(sp);
+  });
+}
+buildSelectorDemo();
+function runSelector(){
+  const q=document.getElementById('sel-input').value.trim();
+  document.querySelectorAll('.sel-el').forEach(e=>e.classList.remove('matched'));
+  let count=0;
+  if(!q){document.getElementById('sel-count').textContent='— matches';return;}
+  selElements.forEach((e,i)=>{
+    let matches=false;
+    const ss=q.toLowerCase();
+    if(ss===e.tag)matches=true;
+    if(ss==='#'+e.id&&e.id)matches=true;
+    if(e.cls.split(' ').some(c=>ss==='.'+c))matches=true;
+    if(ss==='*')matches=true;
+    if(ss.startsWith('[')&&ss.includes('type')&&e.tag==='input')matches=true;
+    if(ss.startsWith('[')&&ss.includes('id')&&e.id)matches=true;
+    if(ss.endsWith(':first-child')&&i===0)matches=true;
+    if(matches){document.getElementById('sel-el-'+i).classList.add('matched');count++;}
+  });
+  document.getElementById('sel-count').textContent=count+' match'+(count===1?'':'es');
+}
+setTimeout(runSelector,100);
+
+// ── Live editor ──
+function runLive(){
+  const code=document.getElementById('live-js').value;
+  const err=document.getElementById('live-error');
+  const preview=document.getElementById('live-preview');
+  preview.innerHTML='<p id="live-target">I\'m the target element</p>';
+  try{new Function('document',code)(preview);err.textContent='';}
+  catch(e){err.textContent='⚠ '+e.message;}
+}
+setTimeout(runLive,100);
+
+// ── Event playground ──
+const log=document.getElementById('event-log');
+function addLog(type,detail){
+  const entry=document.createElement('div');entry.className='log-entry';
+  const now=new Date();
+  entry.innerHTML=`<span class="ts">${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')}</span><span class="ev">${type}</span> ${detail}`;
+  if(log.children[0]&&log.children[0].style.fontStyle==='italic')log.innerHTML='';
+  log.insertBefore(entry,log.firstChild);
+  const entries=log.querySelectorAll('.log-entry');
+  if(entries.length>10)entries[entries.length-1].remove();
+}
+document.getElementById('evt-click').addEventListener('click',()=>addLog('click','Button clicked'));
+document.getElementById('evt-dbl').addEventListener('dblclick',()=>addLog('dblclick','Double-clicked'));
+document.getElementById('evt-hover').addEventListener('mouseover',()=>addLog('mouseover','Mouse entered button'));
+document.getElementById('evt-hover').addEventListener('mouseout',()=>addLog('mouseout','Mouse left button'));
+document.getElementById('evt-key').addEventListener('keydown',e=>addLog('keydown',`Key: "${e.key}"`));
+document.getElementById('evt-key').addEventListener('input',e=>addLog('input',`Value: "${e.target.value}"`));
+</script>
+</body>
+</html>
